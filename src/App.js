@@ -108,7 +108,7 @@ export default function App() {
   const [showMatthew, setShowMatthew] = useState(false);
   let matthewSrc = null;
   try {
-    matthewSrc = require("./assets/matthew.jpg");
+    matthewSrc = require("./assets/Image.png");
   } catch (e) {
     matthewSrc = null;
   }
@@ -116,6 +116,9 @@ export default function App() {
     if (staticFrame === cake20) {
       stopMicMonitoring(false);
       setCelebrating(true);
+      // Show matthew image after 2 seconds
+      const timer = setTimeout(() => setShowMatthew(true), 2000);
+      return () => clearTimeout(timer);
     }
   }, [staticFrame]);
 
@@ -191,7 +194,6 @@ export default function App() {
           duration={8000}
           onDone={() => {
             setCelebrating(false);
-            setTimeout(() => setShowMatthew(true), 250);
           }}
         />
       )}
